@@ -32,25 +32,21 @@ def deriv_schrodinger(t, psi_t, params):
 
 
 
-def Schrodinger(X, dx, Tmax, dt, psi0, potentiel):
+def Schrodinger(X, dx, T, dt, psi0, potentiel):
 
     """
     Renvoie un tableau bi-dimensionnel psi(x,t) qui est le résultat de l'équation de schrodinger selon :
-        X : le domaine spatial étudié. Doit être un tableau de positions espacées constamment d'un pas dx
+        X : le domaine spatial étudié. Doit être un tableau de positions espacées constamment d'un pas dx, créé avec la fonction tableauX
         dx : le pas de précision à utiliser dans l'espace (float)
-        Tmax : la durée maximale de l'évolution temporelle étudiée (float)
+        T : le domaine temporel étudié. Doit être un tableau de temps espacées constamment d'un pas dt, créé avec la fonction tableauT
         dt : le pas de précision temporel (float)
         psi0 : les conditions initiales psi(x,t=t0) sous forme d'un tableau sur x (numpy array)
         potentiel : le potentiel constant à étudier sous forme d'un tableau sur x (numpy array)
     """
 
-#Paramètres temps
-    n_t = np.floor(Tmax/dt).astype(int)
-    T = np.linspace(0, n_t*dt, n_t)
-
 
 #Création d'un tableau étendu pour fixer les bornes à 0 :
-    psi_etendu = np.zeros((n_t, np.size(X) + 2), dtype=complex) #L'indice 0 et -1 sont en dehors du domaine étudié
+    psi_etendu = np.zeros((np.size(T), np.size(X) + 2), dtype=complex) #L'indice 0 et -1 sont en dehors du domaine étudié
     psi_etendu[0][1:1+len(psi0)] = psi0 #conditions initiales à t=0
     
 #Paramètres utiles pour rk4 et deriv schrodinger:
@@ -59,7 +55,7 @@ def Schrodinger(X, dx, Tmax, dt, psi0, potentiel):
     params = {"V": V, "dx": dx}
 
 #Calcul de psi avec rk4
-    for k in range(n_t-1):
+    for k in range(np.size(T)-1):
         psi_etendu[k+1] = rk4(T[k], dt, psi_etendu[k], deriv_schrodinger, params)
         psi_etendu[k+1, 0] = 0
         psi_etendu[k+1, -1] = 0
@@ -74,3 +70,8 @@ def tableauX(L,dx):
     #Renvoi un tableau de positions centrées sur 0, d'un pas dx, et d'une longueur maximale L
     n_x = np.floor(L/dx).astype(int) #floor pour ne pas dépasser L
     return np.linspace(-n_x*dx/2, n_x*dx/2, n_x) #stop start permet de centrer tout en s'assurant que l'espace est découpé de manière égale
+
+
+def tableauT(Tmax, dt):
+    n_t = np.floor(Tmax/dt).astype(int)
+    return np.linspace(0, n_t*dt, n_t)
