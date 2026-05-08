@@ -1,9 +1,10 @@
 import numpy as np
 from rk4 import rk4
 
+
 def calcul_Hpsi(psi, V, dx):
     #Calcule l'hamiltonien fois le vecteur psi en utilisant la méthode des différences finies
-    Hpsi = np.zeros(len(psi), dtype=complex)
+    Hpsi = np.zeros(len(psi), dtype=np.clongdouble)
 
     Hpsi[1:-1] = (
         -(1 / (2 * dx**2)) * (psi[2:] - 2 * psi[1:-1] + psi[:-2])
@@ -46,7 +47,7 @@ def Schrodinger(X, dx, T, dt, psi0, potentiel):
 
 
 #Création d'un tableau étendu pour fixer les bornes à 0 :
-    psi_etendu = np.zeros((np.size(T), np.size(X) + 2), dtype=complex) #L'indice 0 et -1 sont en dehors du domaine étudié
+    psi_etendu = np.zeros((np.size(T), np.size(X) + 2), dtype= np.clongdouble) #L'indice 0 et -1 sont en dehors du domaine étudié
     psi_etendu[0][1:1+len(psi0)] = psi0 #conditions initiales à t=0
     
 #Paramètres utiles pour rk4 et deriv schrodinger:

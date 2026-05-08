@@ -12,20 +12,20 @@ from matplotlib import animation
 
 
 #Espace
-L = 5       # L = longueur totale
-dx = 0.009
+L = 10      # L = longueur totale
+dx = 0.01
 X = Schrod.tableauX(L, dx)
 
 #Temps
-Tmax = 1
+Tmax = 5
 dt = 0.0001
 T = Schrod.tableauT(Tmax, dt)
 
 #Potentiel
-potentiel = potentiels.potentiel_puit_infini(X)
+potentiel = potentiels.double_puit(X, A = 10, g = 3)
 
 #Condition initiale
-psi0 = CI.doubleGauss(X, dx, x0 = -1, sigma = 0.3, k0=10)
+psi0 = CI.gauss(X, dx, x0 = -2, sigma = 1, k0=2)
 
 #
 #CALCUL
@@ -41,23 +41,31 @@ psi = Schrod.Schrodinger(X, dx, T, dt, psi0, potentiel)
 #TODO: Extérioriser dans un module, avec des fonctions pour afficher <x>, psi, animer, etc ...
 
 # Densité à différents instants
-plt.figure()
+
+fig, ax1 = plt.subplots()
+ax1.set_xlabel('X')
+ax1.set_ylabel(r"$|\psi(x,t)|^2$")
 n_t = int(Tmax/dt)
-for k in [0, n_t//10, n_t // 4, n_t // 2, n_t-1]:
-    plt.plot(X, np.abs(psi[k])**2, label=rf"$t={dt*k:.3f}$")
+for k in [1, n_t//10, n_t // 4, n_t // 2, n_t-1]:
+    ax1.plot(X, np.abs(psi[k])**2, label=rf"$t={dt*k:.3f}$")
+    
+ax2 = ax1.twinx()   
+ax2.plot(X, potentiel, label = 'potentiel')
+ax2.set_ylabel("potentiel")
 
-plt.xlabel("x")
-plt.ylabel(r"$|\psi(x,t)|^2$")
-plt.title("Puit infini : évolution temporelle avec RK4")
-plt.legend()
-plt.tight_layout()
+fig.legend()
+fig.tight_layout()
 
+ax1.set_title("Puit infini : évolution temporelle avec RK4")
+plt.show()
 
+"""
 n_frames = int(n_t/50)
 interval = Tmax/n_frames
 
 fig = plt.figure()
 #titre = plt.title([])
+plt.plot(X,potentiel)
 line, = plt.plot([],[])
 plt.ylim(0,1)
 plt.xlim(-L/2, L/2)
@@ -77,3 +85,4 @@ def animate(i):
 
 ani = animation.FuncAnimation(fig=fig, func=animate, frames=n_frames, interval=1, blit=True, repeat = False)
 ani.save("anim2.gif")
+"""

@@ -15,16 +15,18 @@ def doubleGauss(X, dx, x0, sigma, k0):
     
     return psi0
 
+def gauss(X,dx,x0,sigma,k0):
+    psi0 = np.exp(-(X - x0)**2 / (2 * sigma**2)) * np.exp(1j * k0 * X)
+    psi0 = psi0.astype(complex)
+
+    # normalisation
+    psi0 = psi0 / np.sqrt(np.sum(np.abs(psi0)**2) * dx)
+
+    return psi0
 
 
-
-
-
-
-
-
-
-
+#TODO : état stationnaire :
+#def stationnaire(X,)
 
 
 """ # Pour un état stationnaire :
