@@ -14,15 +14,16 @@ def murTriangle(x, x0, largeur, hauteur):
     m = hauteur-(2*hauteur/largeur)*np.abs(x - x0)
     return np.maximum(m, 0)
 
-#TODO : potentiel gaussien    
-#def gauss(X,dx,x0,sigma,k0):
-#    pot = np.exp(-(X - x0)**2 / (2 * sigma**2)) * np.exp(1j * k0 * X)
-#    psi0 = psi0.astype(complex)
+def potentiel_barriere_gaussienne(X, V0, sigma, x0):
+    """
+    Barrière de potentiel gaussienne centrée en x0.
 
-    # normalisation
-#    psi0 = psi0 / np.sqrt(np.sum(np.abs(psi0)**2) * dx)
-
-#    return psi0
+    V0 : hauteur de la barrière
+    sigma : largeur de la barrière
+    x0 : position du centre de la barrière
+    """
+    X = np.asarray(X)
+    return V0 * np.exp(-(X - x0)**2 / (2 * sigma**2))
 
 def double_puit (x, A, g):
     x = np.asarray(x)
